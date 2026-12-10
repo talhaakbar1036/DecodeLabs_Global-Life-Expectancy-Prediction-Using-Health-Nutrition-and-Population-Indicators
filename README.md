@@ -1,5 +1,5 @@
 ---
-title: My App
+title: Global-Life-Expectancy-Prediction
 emoji: 🚀
 colorFrom: blue
 colorTo: green
