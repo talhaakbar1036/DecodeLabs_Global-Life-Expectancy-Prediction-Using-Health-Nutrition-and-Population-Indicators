@@ -1,3 +1,14 @@
+---
+title: My App
+emoji: 🚀
+colorFrom: blue
+colorTo: green
+sdk: gradio
+sdk_version: 4.44.0
+app_file: app/app.py
+pinned: false
+---
+
 # Global Life Expectancy Prediction
 
 Predicting infant mortality and health expenditure patterns from World Bank health, nutrition, and population indicators (2015–2024), with a Pakistan-specific health expenditure forecast.
