@@ -398,6 +398,12 @@ with gr.Blocks(title="Global Life Expectancy Prediction") as app:
 
             btn_c.click(forecast_pakistan, inputs=[model_choice, year_choice], outputs=[output_c, output_c_sub])
             app.load(forecast_pakistan, inputs=[model_choice, year_choice], outputs=[output_c, output_c_sub])
-
+ 
 if __name__ == "__main__":
-    app.launch()
+    port = int(os.environ.get("PORT", 7860))
+
+    demo.launch(
+        server_name="0.0.0.0",
+        server_port=port,
+        share=False
+    )
