@@ -274,7 +274,16 @@ def forecast_pakistan(model_choice, year_choice):
         return "### Unavailable", "Forecasting is only supported up to 2026 (3 years past the last recorded year, 2023)."
 
     if model_choice == "ARIMA":
-        value = float(get_arima().forecast(steps=steps).iloc[-1])
+        m = get_arima()
+        try:
+            fc = m.forecast(steps=steps)
+            value = float(fc.iloc[-1] if hasattr(fc, "iloc") else np.asarray(fc)[-1])
+        except Exception:
+            # Compatibility fallback for statsmodels versions that cannot
+            # forecast from the saved model's index metadata.
+            res = m.apply(endog=m.model.endog, refit=False)
+            fc = res.forecast(steps=steps)
+            value = float(fc.iloc[-1] if hasattr(fc, "iloc") else np.asarray(fc)[-1])
         note = f"ARIMA(1,1,1) forecast for {target_year}, based on Pakistan's 2015–2023 series."
     elif model_choice == "Prophet":
         m = get_prophet()

@@ -1,10 +1,11 @@
 ---
 title: Global-Life-Expectancy-Prediction
-emoji: 🚀
+emoji: 🌍
 colorFrom: blue
 colorTo: green
 sdk: gradio
-sdk_version: 4.44.0
+sdk_version: 5.49.1
+python_version: "3.12"
 app_file: app/app.py
 pinned: false
 ---
@@ -21,7 +22,7 @@ This project works through three modeling tasks on the same World Bank dataset:
 2. **Health expenditure classification** — predicting whether a country spends above or below the global median on health (% of GDP) based on demographic and disease-burden indicators.
 3. **Pakistan health expenditure forecasting** — projecting Pakistan's health expenditure (% of GDP) through 2026 using ARIMA, Prophet, and LSTM.
 
-The full workflow — data cleaning, exploratory analysis, model comparison, hyperparameter tuning, and forecasting — is in the notebook. A small Gradio app exposes the infant mortality model as an interactive demo.
+The full workflow — data cleaning, exploratory analysis, model comparison, hyperparameter tuning, and forecasting — is in the notebook. A Gradio app exposes all three models as an interactive demo (infant mortality prediction, health expenditure classification, and Pakistan health expenditure forecasting).
 
 ## Results
 
@@ -74,9 +75,9 @@ The three models diverge meaningfully on direction (ARIMA trends down, Prophet a
 │   ├── health_expenditure_classification_predictions.csv
 │   └── pakistan_health_expenditure_forecasts.csv
 ├── app/
-│   ├── app.py            Gradio demo for the infant mortality model
+│   ├── app.py             Gradio app (all three modules)
 │   ├── requirements.txt
-│   └── data/              copies of the dataset and model needed by the app
+│   └── data/              dataset and model artifacts used by the app
 └── LICENSE
 ```
 
@@ -96,12 +97,15 @@ The raw file is in World Bank's wide format (one row per indicator per country, 
 ## Running the app
 
 ```bash
-cd app
 pip install -r requirements.txt
-python app.py
+python app/app.py
 ```
 
-Open `http://localhost:7860`. Pick a country to auto-fill the sliders with its most recently reported values, adjust as needed, and predict.
+Open `http://localhost:7860`. Pick a country to auto-fill the sliders with its most recently reported values, adjust as needed, and predict/classify/forecast.
+
+> For local development in this workspace, use the provided `ml_env` Python environment (it already contains the required packages).
+
+The Hugging Face Space configuration is the YAML header at the top of this file: it selects the Gradio server SDK, Python 3.12, and `app/app.py`. The app uses regular server-side Gradio and the Space installs dependencies from the repository-root `requirements.txt`; it does not use Gradio Lite or Pyodide. If a deployment still reports a Pyodide wheel error, it is being launched with a different Space/runtime configuration than this repository declares.
 
 ## Running the notebook
 
